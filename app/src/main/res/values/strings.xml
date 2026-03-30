@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">D:EVA</string>
+    <string name="greeting">Отладка: пустой экран на View</string>
+</resources>
