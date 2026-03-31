@@ -27,21 +27,24 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     flavorDimensions += listOf("mode")
     productFlavors {
         create("mode_release") {
             dimension = "mode"
-            applicationId = ".release"
+            applicationIdSuffix = ".release"
         }
         create("mode_debug") {
             dimension = "mode"
-            applicationId = ".debug"
+            isDefault = true
+            applicationIdSuffix = ".debug"
         }
     }
 }
